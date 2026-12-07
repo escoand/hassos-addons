@@ -44,10 +44,10 @@ CNT=0
 while bashio::config.exists "users[$CNT]"; do
   USERNAME=$(bashio::config "users[$CNT].username")
   PASSWD=$(bashio::config "users[$CNT].password")
-  UID=$(bashio::config "users[$CNT].uid")
+  UID_=$(bashio::config "users[$CNT].uid")
 
   addgroup "$USERNAME"
-  adduser -D -H -G "$USERNAME" -s /bin/false -u "$UID" "$USERNAME"
+  adduser -D -H -G "$USERNAME" -s /bin/false -u "$UID_" "$USERNAME"
   printf '%s\n%s\n' "$PASSWD" "$PASSWD" |
   smbpasswd -a -s -c /etc/samba/smb.conf "$USERNAME"
 
