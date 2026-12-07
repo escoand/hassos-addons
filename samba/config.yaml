@@ -1,6 +1,6 @@
 name: Samba
 # renovate: datasource=repology depName=alpine_3_24/samba-server versioning=loose
-version: 4.23.8-r0-1
+version: 4.23.8-r0-2
 slug: samba
 description: Share paths as read only
 arch:
@@ -24,6 +24,7 @@ schema:
   users:
     - username: str
       password: password
+      uid: int
   shares:
     - name: str
       path: match(^/share/.*$)
