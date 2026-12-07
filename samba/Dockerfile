@@ -3,7 +3,7 @@ FROM ghcr.io/home-assistant/base:3.24
 # renovate: datasource=repology depName=alpine_3_24/samba-server versioning=loose
 ENV SAMBA_VERSION=4.23.8-r0
 
-RUN apk --no-cache add samba-server=${SAMBA_VERSION}
+RUN apk --no-cache add samba-server=${SAMBA_VERSION} samba-common-tools
 
 COPY run.sh / 
 RUN chmod a+x /run.sh 
